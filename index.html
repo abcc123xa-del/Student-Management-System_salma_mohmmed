@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة الطلاب</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>نظام إدارة بيانات الطلاب</h1>
+        <p class="subtitle">إضافة الطلاب وعرض درجاتهم وإدارتها</p>
+
+        <div class="date-box">
+            <span>تاريخ اليوم:</span>
+            <span id="todayDate"></span>
+        </div>
+
+        <h2>إضافة طالب جديد</h2>
+
+        <div class="form-box">
+
+            <div class="input-group">
+                <label for="studentName">اسم الطالب</label>
+                <input type="text" id="studentName" placeholder="أدخل اسم الطالب">
+            </div>
+
+            <div class="input-group">
+                <label for="studentAge">العمر</label>
+                <input type="number" id="studentAge" placeholder="أدخل العمر">
+            </div>
+
+            <div class="input-group">
+                <label for="studentGrade">الدرجة</label>
+                <input type="number" id="studentGrade" placeholder="من 100">
+            </div>
+
+            <button type="button" onclick="addStudent()">
+                إضافة الطالب
+            </button>
+
+        </div>
+
+        <h2>إحصائيات الطلاب</h2>
+
+        <div class="statistics">
+
+            <div class="stat-card">
+                <h3>عدد الطلاب</h3>
+                <p id="totalStudents">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>متوسط الدرجات</h3>
+                <p id="averageGrade">0</p>
+            </div>
+
+        </div>
+
+        <h2>قائمة الطلاب</h2>
+
+        <div class="search-box">
+            <input type="text" id="searchName" placeholder="اكتب اسم الطالب للبحث">
+            <button type="button" onclick="searchStudents()">بحث</button>
+            <button type="button" class="clear-btn" onclick="displayStudents(students)">عرض الكل</button>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>الرقم</th>
+                        <th>اسم الطالب</th>
+                        <th>العمر</th>
+                        <th>الدرجة</th>
+                        <th>التقدير</th>
+                        <th>الإجراء</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentsTable">
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

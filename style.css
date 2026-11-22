@@ -1,0 +1,181 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f4f8;
+    margin: 0;
+    padding: 25px;
+    color: #263746;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000015;
+}
+
+h1 {
+    text-align: center;
+    color: #174b65;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #174b65;
+    border-right: 4px solid #2797a8;
+    padding-right: 10px;
+    margin-top: 30px;
+}
+
+.date-box {
+    background-color: #e8f4f6;
+    padding: 12px;
+    border-radius: 7px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    background-color: #f7f9fb;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    padding: 11px;
+    border: 1px solid #ccd5dc;
+    border-radius: 6px;
+    font-size: 15px;
+    width: 100%;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2797a8;
+}
+
+button {
+    background-color: #17647a;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #10485a;
+}
+
+.form-box button {
+    grid-column: 1 / -1;
+}
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background-color: #eaf4f6;
+    text-align: center;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.stat-card h3 {
+    color: #17647a;
+}
+
+.stat-card p {
+    font-size: 25px;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.search-box input {
+    flex: 1;
+}
+
+.clear-btn {
+    background-color: #64727c;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th {
+    background-color: #17647a;
+    color: white;
+    padding: 13px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background-color: #f1f7f8;
+}
+
+.delete-btn {
+    background-color: #c94c4c;
+}
+
+.delete-btn:hover {
+    background-color: #a52f2f;
+}
+
+@media (max-width: 650px) {
+    .form-box {
+        grid-template-columns: 1fr;
+    }
+
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .search-box {
+        flex-wrap: wrap;
+    }
+}
