@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Storage - Student Form</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            background: #eef3f8;
+            font-family: Tahoma, Arial, sans-serif;
+            color: #243447;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px #0000000d;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #12647a;
+            text-decoration: none;
+        }
+
+        h1 { color: #12647a; }
+
+        label {
+            display: block;
+            margin: 15px 0 6px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 16px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #12647a;
+            color: white;
+            cursor: pointer;
+        }
+
+        .danger { background: #c0394b; }
+
+        .info {
+            background: #eaf5f8;
+            padding: 15px;
+            border-radius: 9px;
+            margin: 18px 0;
+        }
+
+        #status {
+            color: #16845b;
+            min-height: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="index.html">← العودة للرئيسية</a>
+
+    <div class="card">
+
+        <h1>Student Information Form</h1>
+
+        <p>
+            اكتبي بياناتك، وستُحفظ تلقائيًا خلال جلسة التصفح الحالية.
+        </p>
+
+        <div class="info">
+            عدد مرات تحميل الصفحة في هذه الجلسة:
+            <strong id="visitCounter">0</strong>
+        </div>
+
+        <form id="studentForm">
+
+            <label for="fullName">اسم الطالبة</label>
+            <input type="text" id="fullName"
+                   placeholder="اكتبي اسمك">
+
+            <label for="major">التخصص</label>
+            <select id="major">
+                <option value="">اختاري التخصص</option>
+                <option value="IT">تقنية المعلومات</option>
+                <option value="CS">علوم الحاسوب</option>
+                <option value="IS">نظم المعلومات</option>
+            </select>
+
+            <label for="notes">ملاحظات الدراسة</label>
+            <textarea id="notes"
+                placeholder="اكتبي ملاحظاتك هنا..."></textarea>
+
+            <button type="submit">إرسال النموذج</button>
+
+            <button type="button" class="danger"
+                    onclick="clearDraft()">
+                مسح المسودة
+            </button>
+
+        </form>
+
+        <p id="status"></p>
+
+    </div>
+</div>
+
+<script>
+    // مفاتيح تخزين بيانات النموذج
+    const NAME_KEY = "draft_name";
+    const MAJOR_KEY = "draft_major";
+    const NOTES_KEY = "draft_notes";
+    const COUNT_KEY = "tab_reloads";
+
+    // زيادة عداد تحميل الصفحة
+    let savedCount = sessionStorage.getItem(COUNT_KEY);
+
+    let count;
+
+    if (savedCount === null) {
+        count = 0;
+    } else {
+        count = Number(savedCount);
+    }
+
+    count++;
+
+    sessionStorage.setItem(COUNT_KEY, count);
+
+    document.getElementById("visitCounter").textContent = count;
+
+    // استرجاع المسودة عند فتح الصفحة
+    function loadDraft() {
+
+        document.getElementById("fullName").value =
+            sessionStorage.getItem(NAME_KEY) || "";
+
+        document.getElementById("major").value =
+            sessionStorage.getItem(MAJOR_KEY) || "";
+
+        document.getElementById("notes").value =
+            sessionStorage.getItem(NOTES_KEY) || "";
+    }
+
+    // حفظ البيانات تلقائيًا
+    function saveDraft() {
+
+        const name = document.getElementById("fullName").value;
+
+        const major = document.getElementById("major").value;
+
+        const notes = document.getElementById("notes").value;
+
+        sessionStorage.setItem(NAME_KEY, name);
+
+        sessionStorage.setItem(MAJOR_KEY, major);
+
+        sessionStorage.setItem(NOTES_KEY, notes);
+
+        document.getElementById("status").textContent =
+            "تم حفظ المسودة تلقائيًا في هذه الجلسة.";
+    }
+
+    // ربط أحداث التغيير بالحقول
+    document.getElementById("fullName").addEventListener(
+        "input", saveDraft
+    );
+
+    document.getElementById("major").addEventListener(
+        "change", saveDraft
+    );
+
+    document.getElementById("notes").addEventListener(
+        "input", saveDraft
+    );
+
+    // مسح المسودة
+    function clearDraft() {
+
+        sessionStorage.removeItem(NAME_KEY);
+        sessionStorage.removeItem(MAJOR_KEY);
+        sessionStorage.removeItem(NOTES_KEY);
+
+        document.getElementById("studentForm").reset();
+
+        document.getElementById("status").textContent =
+            "تم مسح المسودة.";
+
+    }
+
+    // إرسال النموذج
+    document.getElementById("studentForm").addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("fullName").value.trim();
+
+            if (name === "") {
+                alert("يرجى كتابة اسم الطالبة");
+                return;
+            }
+
+            alert("تم إرسال النموذج التجريبي بنجاح");
+
+            clearDraft();
+        }
+    );
+
+    // استدعاء دالة استرجاع البيانات
+    loadDraft();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Interactive Lab</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            background: #eef3f8;
+            color: #243447;
+            font-family: Tahoma, Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px #0000000b;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #12647a;
+            text-decoration: none;
+        }
+
+        h1, h2 { color: #12647a; }
+
+        button {
+            padding: 10px 14px;
+            margin: 5px;
+            background: #12647a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover { opacity: 0.85; }
+
+        input {
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+            max-width: 100%;
+        }
+
+        .demo-box {
+            background: #eaf3f7;
+            border: 2px solid #b6d3df;
+            padding: 20px;
+            border-radius: 9px;
+            margin: 12px 0;
+        }
+
+        .highlight {
+            background: #fff0a8;
+            color: #6b4700;
+            padding: 10px;
+            border-radius: 7px;
+        }
+
+        .student-list {
+            padding: 0;
+            list-style: none;
+        }
+
+        .student-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            background: #f1f5f9;
+            padding: 10px;
+            border-radius: 7px;
+            margin: 8px 0;
+        }
+
+        .danger { background: #c0394b; }
+
+        #animateBox {
+            width: 100px;
+            height: 70px;
+            background: #16849b;
+            position: relative;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        #ajaxResult {
+            background: #edf5f8;
+            padding: 12px;
+            border-radius: 8px;
+            min-height: 45px;
+        }
+
+        .note {
+            color: #64748b;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="index.html">← العودة للرئيسية</a>
+
+    <div class="card">
+        <h1>jQuery Interactive Lab</h1>
+        <p>
+            تطبيق عملي لتجربة المحددات والأحداث والتأثيرات
+            والتعامل مع عناصر HTML باستخدام jQuery.
+        </p>
+    </div>
+
+    <!-- القسم الأول: Selectors and DOM -->
+
+    <div class="card">
+
+        <h2>1. Selectors and DOM Manipulation</h2>
+
+        <p id="demoText">
+            هذه فقرة تجريبية لتطبيق أوامر jQuery.
+        </p>
+
+        <button id="changeText">تغيير النص</button>
+
+        <button id="changeHtml">إضافة HTML</button>
+
+        <button id="toggleClass">تبديل Class</button>
+
+        <button id="changeCss">تغيير CSS</button>
+
+        <button id="readText">قراءة النص</button>
+
+        <p id="readResult"></p>
+
+    </div>
+
+    <!-- القسم الثاني: Effects -->
+
+    <div class="card">
+
+        <h2>2. jQuery Effects</h2>
+
+        <div id="effectBox" class="demo-box">
+            جربي إخفاء وإظهار هذا الصندوق.
+        </div>
+
+        <button id="hideBtn">Hide</button>
+        <button id="showBtn">Show</button>
+        <button id="toggleBtn">Toggle</button>
+        <button id="fadeBtn">Fade Toggle</button>
+        <button id="slideBtn">Slide Toggle</button>
+
+    </div>
+
+    <!-- القسم الثالث: Events -->
+
+    <div class="card">
+
+        <h2>3. Mouse and Keyboard Events</h2>
+
+        <div id="mouseBox" class="demo-box">
+            مرري الفأرة فوق هذا الصندوق.
+        </div>
+
+        <input type="text" id="liveInput"
+               placeholder="اكتبي أي نص هنا">
+
+        <p>
+            المعاينة:
+            <strong id="livePreview">---</strong>
+        </p>
+
+        <p id="eventMessage" class="note">
+            جربي الأحداث المختلفة.
+        </p>
+
+    </div>
+
+    <!-- القسم الرابع: Form Methods -->
+
+    <div class="card">
+
+        <h2>4. Form Methods</h2>
+
+        <label for="studentName">اسم الطالبة:</label>
+
+        <input type="text" id="studentName"
+               value="طالبة تقنية المعلومات">
+
+        <button id="readValue">قراءة القيمة</button>
+
+        <button id="changeValue">تغيير القيمة</button>
+
+        <p id="formResult"></p>
+
+        <a id="demoLink" href="https://example.com">
+            رابط تجريبي
+        </a>
+
+        <button id="changeAttribute">
+            تغيير خاصية الرابط
+        </button>
+
+    </div>
+
+    <!-- القسم الخامس: Animation -->
+
+    <div class="card">
+
+        <h2>5. Animation and Stop</h2>
+
+        <p class="note">
+            اضغطي على Start لتحريك الصندوق، ويمكنك إيقاف الحركة.
+        </p>
+
+        <div id="animateBox"></div>
+
+        <button id="startAnimation">Start</button>
+
+        <button id="stopAnimation" class="danger">Stop</button>
+
+    </div>
+
+    <!-- القسم السادس: Dynamic Elements -->
+
+    <div class="card">
+
+        <h2>6. Add and Remove Students</h2>
+
+        <input type="text" id="newStudent"
+               placeholder="اسم الطالبة">
+
+        <button id="addStudent">إضافة طالبة</button>
+
+        <ul id="studentList" class="student-list">
+
+            <li>
+                <span>أحمد علي</span>
+                <button class="danger deleteBtn">حذف</button>
+            </li>
+
+            <li>
+                <span>سارة محمد</span>
+                <button class="danger deleteBtn">حذف</button>
+            </li>
+
+        </ul>
+
+        <p class="note">
+            يمكنك إضافة طالبات وحذفهن من القائمة.
+        </p>
+
+    </div>
+
+    <!-- القسم السابع: AJAX -->
+
+    <div class="card">
+
+        <h2>7. AJAX - Load</h2>
+
+        <p>
+            هذا المثال يحاول تحميل نص من ملف خارجي وعرضه
+            داخل الصفحة دون إعادة تحميل الصفحة كاملة.
+        </p>
+
+        <button id="loadData">Load Data</button>
+
+        <div id="ajaxResult">
+            ستظهر البيانات هنا.
+        </div>
+
+        <p class="note">
+            يتطلب هذا المثال تشغيل الصفحة باستخدام Live Server
+            ووجود ملف sample-data.txt في المجلد نفسه.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- تحميل مكتبة jQuery قبل أكوادنا -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+
+    // انتظار تحميل عناصر HTML
+    $(document).ready(function() {
+
+        // 1. تغيير النص باستخدام text()
+        $("#changeText").click(function() {
+
+            $("#demoText").text(
+                "تم تغيير النص باستخدام jQuery!"
+            );
+
+        });
+
+        // 2. إدراج HTML باستخدام html()
+        $("#changeHtml").click(function() {
+
+            $("#demoText").html(
+                "هذا نص <strong>عريض</strong> باستخدام html()"
+            );
+
+        });
+
+        // 3. تبديل Class
+        $("#toggleClass").click(function() {
+
+            $("#demoText").toggleClass("highlight");
+
+        });
+
+        // 4. تغيير CSS
+        $("#changeCss").click(function() {
+
+            $("#demoText").css({
+                "color": "#c0394b",
+                "font-size": "20px",
+                "font-weight": "bold"
+            });
+
+        });
+
+        // 5. قراءة النص
+        $("#readText").click(function() {
+
+            let text = $("#demoText").text();
+
+            $("#readResult").text("النص الحالي: " + text);
+
+        });
+
+        // 6. Hide
+        $("#hideBtn").click(function() {
+
+            $("#effectBox").hide(500);
+
+        });
+
+        // 7. Show
+        $("#showBtn").click(function() {
+
+            $("#effectBox").show(500);
+
+        });
+
+        // 8. Toggle
+        $("#toggleBtn").click(function() {
+
+            $("#effectBox").toggle(500);
+
+        });
+
+        // 9. Fade
+        $("#fadeBtn").click(function() {
+
+            $("#effectBox").fadeToggle(500);
+
+        });
+
+        // 10. Slide
+        $("#slideBtn").click(function() {
+
+            $("#effectBox").slideToggle(500);
+
+        });
+
+        // 11. Mouse Enter
+        $("#mouseBox").mouseenter(function() {
+
+            $(this).css("background-color", "#bdebd2");
+
+            $("#eventMessage").text("دخل مؤشر الفأرة إلى الصندوق");
+
+        });
+
+        // 12. Mouse Leave
+        $("#mouseBox").mouseleave(function() {
+
+            $(this).css("background-color", "#eaf3f7");
+
+            $("#eventMessage").text("خرج مؤشر الفأرة من الصندوق");
+
+        });
+
+        // 13. Double Click
+        $("#mouseBox").dblclick(function() {
+
+            $(this).text("تم الضغط مرتين!");
+
+        });
+
+        // 14. Keyboard Event
+        $("#liveInput").keyup(function() {
+
+            let value = $(this).val();
+
+            if (value !== "") {
+
+                $("#livePreview").text(value);
+
+            } else {
+
+                $("#livePreview").text("---");
+            }
+
+        });
+
+        // 15. Focus
+        $("#liveInput").focus(function() {
+
+            $(this).css("background-color", "#fff4c2");
+
+        });
+
+        // 16. Blur
+        $("#liveInput").blur(function() {
+
+            $(this).css("background-color", "white");
+
+        });
+
+        // 17. قراءة قيمة الحقل باستخدام val()
+        $("#readValue").click(function() {
+
+            let name = $("#studentName").val();
+
+            $("#formResult").text("القيمة الحالية: " + name);
+
+        });
+
+        // 18. تغيير قيمة الحقل
+        $("#changeValue").click(function() {
+
+            $("#studentName").val("سلمى - تقنية المعلومات");
+
+        });
+
+        // 19. تغيير خاصية باستخدام attr()
+        $("#changeAttribute").click(function() {
+
+            $("#demoLink").attr(
+                "href",
+                "https://www.google.com"
+            );
+
+            $("#formResult").text("تم تغيير رابط العنصر.");
+
+        });
+
+        // 20. Animation
+        $("#startAnimation").click(function() {
+
+            $("#animateBox").animate({
+                right: "200px",
+                width: "150px"
+            }, 1500);
+
+        });
+
+        // 21. Stop Animation
+        $("#stopAnimation").click(function() {
+
+            $("#animateBox").stop();
+
+        });
+
+        // 22. Add Student
+        $("#addStudent").click(function() {
+
+            let name = $("#newStudent").val().trim();
+
+            if (name === "") {
+
+                alert("اكتبي اسم الطالبة أولاً");
+
+                return;
+            }
+
+            $("#studentList").append(
+                "<li><span>" + $("<div>").text(name).html() +
+                "</span><button class='danger deleteBtn'>حذف</button></li>"
+            );
+
+            $("#newStudent").val("");
+
+        });
+
+        // 23. Event Delegation for Delete
+        $("#studentList").on("click", ".deleteBtn", function() {
+
+            $(this).parent().fadeOut(300, function() {
+
+                $(this).remove();
+
+            });
+
+        });
+
+        // 24. AJAX Load
+        $("#loadData").click(function() {
+
+            $("#ajaxResult").load("sample-data.txt");
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

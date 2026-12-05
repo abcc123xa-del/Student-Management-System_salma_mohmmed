@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies - User Preferences</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            background: #eef3f8;
+            color: #243447;
+            font-family: Tahoma, Arial, sans-serif;
+            transition: 0.3s;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px #0000000d;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #12647a;
+            text-decoration: none;
+        }
+
+        h1 { color: #12647a; }
+
+        label {
+            display: block;
+            margin: 15px 0 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            margin: 12px 5px 0 0;
+            padding: 11px 15px;
+            border: none;
+            border-radius: 8px;
+            background: #12647a;
+            color: white;
+            cursor: pointer;
+        }
+
+        .danger { background: #c0394b; }
+
+        .output {
+            background: #edf5f8;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        body.dark {
+            background: #1e293b;
+            color: #f8fafc;
+        }
+
+        body.dark .card {
+            background: #334155;
+        }
+
+        body.dark h1 {
+            color: #8ed6e6;
+        }
+
+        body.dark .output {
+            background: #475569;
+        }
+
+        body.dark input,
+        body.dark select {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="index.html">← العودة للرئيسية</a>
+
+    <div class="card">
+
+        <h1>My Web Preferences</h1>
+
+        <p id="welcomeMessage">
+            مرحبًا بكِ! احفظي تفضيلاتك.
+        </p>
+
+        <label for="username">اسم المستخدم</label>
+        <input type="text" id="username"
+               placeholder="اكتبي اسمك">
+
+        <label for="themeSelect">اختاري مظهر الموقع</label>
+        <select id="themeSelect">
+            <option value="light">الوضع النهاري</option>
+            <option value="dark">الوضع الليلي</option>
+        </select>
+
+        <label for="expiry">مدة حفظ التفضيلات</label>
+        <select id="expiry">
+            <option value="60">دقيقة واحدة للتجربة</option>
+            <option value="3600">ساعة واحدة</option>
+            <option value="86400">يوم واحد</option>
+            <option value="604800">أسبوع واحد</option>
+        </select>
+
+        <button onclick="savePreferences()">
+            حفظ التفضيلات
+        </button>
+
+        <button onclick="showCookies()">
+            عرض Cookies
+        </button>
+
+        <button class="danger" onclick="deleteCookies()">
+            حذف التفضيلات
+        </button>
+
+        <div class="output">
+            <h3>معلومات Cookies</h3>
+            <p id="cookieOutput">لم يتم عرض البيانات بعد.</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // إنشاء Cookie
+    function setCookie(name, value, maxAgeSeconds) {
+
+        document.cookie =
+            encodeURIComponent(name) + "=" +
+            encodeURIComponent(value) +
+            "; max-age=" + maxAgeSeconds +
+            "; path=/; SameSite=Lax";
+    }
+
+    // قراءة Cookie
+    function getCookie(name) {
+
+        const cookies = document.cookie.split("; ");
+
+        for (let i = 0; i < cookies.length; i++) {
+
+            const parts = cookies[i].split("=");
+
+            const key = decodeURIComponent(parts.shift());
+
+            const value = decodeURIComponent(parts.join("="));
+
+            if (key === name) {
+                return value;
+            }
+        }
+
+        return null;
+    }
+
+    // حفظ تفضيلات المستخدم
+    function savePreferences() {
+
+        const user = document.getElementById("username")
+            .value.trim() || "زائر";
+
+        const theme = document.getElementById("themeSelect").value;
+
+        const duration = Number(
+            document.getElementById("expiry").value
+        );
+
+        setCookie("user_name", user, duration);
+
+        setCookie("site_theme", theme, duration);
+
+        applyTheme();
+
+        showWelcome();
+
+        showCookies();
+
+        alert("تم حفظ تفضيلاتك بنجاح");
+    }
+
+    // تطبيق المظهر
+    function applyTheme() {
+
+        const theme = getCookie("site_theme");
+
+        if (theme === "dark") {
+            document.body.classList.add("dark");
+        } else {
+            document.body.classList.remove("dark");
+        }
+
+        document.getElementById("themeSelect").value =
+            theme || "light";
+    }
+
+    // رسالة الترحيب
+    function showWelcome() {
+
+        const user = getCookie("user_name");
+
+        if (user !== null) {
+
+            document.getElementById("welcomeMessage").textContent =
+                "مرحبًا بعودتكِ يا " + user;
+
+            document.getElementById("username").value = user;
+        }
+    }
+
+    // عرض جميع Cookies المتاحة للصفحة
+    function showCookies() {
+
+        const output = document.getElementById("cookieOutput");
+
+        if (document.cookie !== "") {
+            output.textContent = document.cookie;
+        } else {
+            output.textContent = "لا توجد Cookies محفوظة.";
+        }
+    }
+
+    // حذف Cookie باستخدام max-age=0
+    function deleteCookie(name) {
+
+        document.cookie =
+            encodeURIComponent(name) +
+            "=; max-age=0; path=/; SameSite=Lax";
+    }
+
+    // حذف التفضيلات
+    function deleteCookies() {
+
+        deleteCookie("user_name");
+        deleteCookie("site_theme");
+
+        document.getElementById("username").value = "";
+
+        applyTheme();
+
+        document.getElementById("welcomeMessage").textContent =
+            "مرحبًا بكِ! احفظي تفضيلاتك.";
+
+        showCookies();
+
+        alert("تم حذف التفضيلات.");
+    }
+
+    // استرجاع التفضيلات عند فتح الصفحة
+    applyTheme();
+
+    showWelcome();
+
+    showCookies();
+</script>
+
+</body>
+</html>

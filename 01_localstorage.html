@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Tasks - Local Storage</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background: #eef3f8;
+            color: #243447;
+            margin: 0;
+            padding: 25px 15px;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: auto;
+        }
+
+        .top-link {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #12647a;
+            text-decoration: none;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px #0000000d;
+        }
+
+        h1 { color: #12647a; }
+
+        .description { color: #64748b; }
+
+        .input-row {
+            display: flex;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        input {
+            min-width: 0;
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 11px 15px;
+            background: #12647a;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover { opacity: 0.88; }
+
+        .danger { background: #c0394b; }
+        .success { background: #16845b; }
+        .small { padding: 7px 10px; }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 13px 5px;
+            background: #edf5f8;
+            border-radius: 10px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 23px;
+            color: #12647a;
+        }
+
+        .stat span {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f4f7fa;
+            padding: 12px;
+            margin-bottom: 9px;
+            border-radius: 9px;
+        }
+
+        .task-text {
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .completed .task-text {
+            text-decoration: line-through;
+            color: #8995a3;
+        }
+
+        .actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        #message {
+            color: #16845b;
+            min-height: 25px;
+        }
+
+        @media(max-width: 480px) {
+            .input-row { flex-direction: column; }
+            li { align-items: flex-start; flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="top-link" href="index.html">← العودة للرئيسية</a>
+
+    <div class="card">
+
+        <h1>My Study Tasks</h1>
+        <p class="description">
+            نظّمي مهامك الدراسية واحفظيها في المتصفح.
+        </p>
+
+        <div class="input-row">
+            <input type="text" id="taskInput"
+                   placeholder="اكتبي مهمة جديدة...">
+
+            <button onclick="addTask()">إضافة مهمة</button>
+        </div>
+
+        <input type="text" id="searchInput"
+               placeholder="ابحثي عن مهمة..."
+               oninput="renderTasks()">
+
+        <div class="stats">
+            <div class="stat">
+                <strong id="totalCount">0</strong>
+                <span>كل المهام</span>
+            </div>
+
+            <div class="stat">
+                <strong id="doneCount">0</strong>
+                <span>مكتملة</span>
+            </div>
+
+            <div class="stat">
+                <strong id="remainingCount">0</strong>
+                <span>متبقية</span>
+            </div>
+        </div>
+
+        <p id="message"></p>
+
+        <ul id="taskList"></ul>
+
+        <button class="danger" onclick="clearAllTasks()">
+            حذف جميع المهام
+        </button>
+
+    </div>
+</div>
+
+<script>
+    // المفتاح الذي سنحفظ تحته المهام
+    const STORAGE_KEY = "student_tasks";
+
+    // استرجاع المهام من التخزين المحلي
+    function getTasks() {
+
+        const data = localStorage.getItem(STORAGE_KEY);
+
+        if (data !== null) {
+            return JSON.parse(data);
+        } else {
+            return [];
+        }
+    }
+
+    // حفظ المصفوفة في localStorage
+    function saveTasks(tasks) {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(tasks)
+        );
+    }
+
+    // إضافة مهمة جديدة
+    function addTask() {
+
+        const input = document.getElementById("taskInput");
+        const text = input.value.trim();
+
+        if (text === "") {
+            alert("اكتبي المهمة أولاً");
+            return;
+        }
+
+        const tasks = getTasks();
+
+        const newTask = {
+            id: Date.now(),
+            title: text,
+            completed: false
+        };
+
+        tasks.push(newTask);
+
+        saveTasks(tasks);
+
+        input.value = "";
+
+        showMessage("تمت إضافة المهمة بنجاح");
+
+        renderTasks();
+    }
+
+    // عرض المهام
+    function renderTasks() {
+
+        const tasks = getTasks();
+
+        const list = document.getElementById("taskList");
+        const search = document.getElementById("searchInput").value
+            .trim().toLowerCase();
+
+        list.innerHTML = "";
+
+        const filteredTasks = tasks.filter(function(task) {
+            return task.title.toLowerCase().includes(search);
+        });
+
+        for (let i = 0; i < filteredTasks.length; i++) {
+
+            const task = filteredTasks[i];
+
+            const li = document.createElement("li");
+
+            if (task.completed) {
+                li.className = "completed";
+            }
+
+            const span = document.createElement("span");
+            span.className = "task-text";
+            span.textContent = task.title;
+
+            const actions = document.createElement("div");
+            actions.className = "actions";
+
+            const doneButton = document.createElement("button");
+            doneButton.className = "success small";
+            doneButton.textContent = task.completed
+                ? "إلغاء الإنجاز"
+                : "إنجاز";
+
+            doneButton.onclick = function() {
+                toggleTask(task.id);
+            };
+
+            const deleteButton = document.createElement("button");
+            deleteButton.className = "danger small";
+            deleteButton.textContent = "حذف";
+
+            deleteButton.onclick = function() {
+                deleteTask(task.id);
+            };
+
+            actions.appendChild(doneButton);
+            actions.appendChild(deleteButton);
+
+            li.appendChild(span);
+            li.appendChild(actions);
+
+            list.appendChild(li);
+        }
+
+        updateStatistics(tasks);
+
+        if (filteredTasks.length === 0) {
+            list.textContent = "لا توجد مهام لعرضها.";
+        }
+    }
+
+    // تغيير حالة المهمة
+    function toggleTask(id) {
+
+        const tasks = getTasks();
+
+        for (let i = 0; i < tasks.length; i++) {
+
+            if (tasks[i].id === id) {
+                tasks[i].completed = !tasks[i].completed;
+                break;
+            }
+        }
+
+        saveTasks(tasks);
+        renderTasks();
+    }
+
+    // حذف مهمة واحدة
+    function deleteTask(id) {
+
+        const tasks = getTasks();
+
+        const updatedTasks = tasks.filter(function(task) {
+            return task.id !== id;
+        });
+
+        saveTasks(updatedTasks);
+
+        showMessage("تم حذف المهمة");
+
+        renderTasks();
+    }
+
+    // حذف كل المهام
+    function clearAllTasks() {
+
+        const answer = confirm("هل تريدين حذف جميع المهام؟");
+
+        if (answer) {
+            localStorage.removeItem(STORAGE_KEY);
+            renderTasks();
+            showMessage("تم حذف جميع المهام");
+        }
+    }
+
+    // تحديث الإحصائيات
+    function updateStatistics(tasks) {
+
+        let completed = 0;
+
+        for (let i = 0; i < tasks.length; i++) {
+
+            if (tasks[i].completed) {
+                completed++;
+            }
+        }
+
+        document.getElementById("totalCount").textContent =
+            tasks.length;
+
+        document.getElementById("doneCount").textContent =
+            completed;
+
+        document.getElementById("remainingCount").textContent =
+            tasks.length - completed;
+    }
+
+    // إظهار رسالة للمستخدم
+    function showMessage(text) {
+
+        document.getElementById("message").textContent = text;
+    }
+
+    // عرض المهام عند فتح الصفحة
+    renderTasks();
+</script>
+
+</body>
+</html>
